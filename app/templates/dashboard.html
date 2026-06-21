@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<section class="hero">
+    <h2>Painel inicial</h2>
+    <p>Escolha uma opção para movimentar ou consultar o estoque.</p>
+</section>
+
+<section class="cards">
+    <a class="card" href="/produtos">
+        <h3>Cadastro de produto</h3>
+        <p>Cadastre novos produtos com código, nome, categoria, preço e estoque mínimo.</p>
+    </a>
+
+    <a class="card" href="/movimentacao?tipo=entrada">
+        <h3>Entrada de estoque</h3>
+        <p>Registre compras, reposições ou qualquer aumento no estoque.</p>
+    </a>
+
+    <a class="card" href="/movimentacao?tipo=saida">
+        <h3>Saída de estoque</h3>
+        <p>Registre vendas, perdas ou qualquer baixa no estoque.</p>
+    </a>
+
+    <a class="card" href="/relatorio">
+        <h3>Relatório de estoque</h3>
+        <p>Veja quantidade atual, estoque mínimo e status dos produtos.</p>
+    </a>
+</section>
+{% endblock %}

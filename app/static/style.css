@@ -1,0 +1,281 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f8;
+    color: #1f2937;
+}
+
+.topo {
+    background: #111827;
+    color: white;
+    padding: 18px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.topo h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.topo p {
+    margin: 4px 0 0;
+    color: #d1d5db;
+}
+
+.topo nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.topo nav a {
+    color: white;
+    text-decoration: none;
+    background: #374151;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.topo nav a:hover {
+    background: #4b5563;
+}
+
+.topo nav .sair {
+    background: #b91c1c;
+}
+
+.container {
+    width: min(1100px, 94%);
+    margin: 28px auto;
+}
+
+.hero,
+.bloco {
+    background: white;
+    padding: 24px;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    margin-bottom: 22px;
+}
+
+.hero h2,
+.bloco h2 {
+    margin-top: 0;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    border-radius: 14px;
+    padding: 22px;
+    text-decoration: none;
+    color: #111827;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+button {
+    border: 0;
+    background: #55b82e;
+    color: white;
+    padding: 13px 18px;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #3d8f22;
+}
+
+.form-botao {
+    display: flex;
+    align-items: end;
+}
+
+.campo-cheio {
+    grid-column: 1 / -1;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 13px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+    background: #f9fafb;
+}
+
+.alerta {
+    padding: 12px 14px;
+    border-radius: 9px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.alerta.erro {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.alerta.sucesso {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.abas {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.abas a {
+    text-decoration: none;
+    background: #e5e7eb;
+    color: #111827;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.abas a.ativo {
+    background: #55b82e;
+    color: white;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.status.ok {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status.baixo {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status.sem-estoque {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.texto-suave {
+    color: #6b7280;
+}
+
+.login-body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #111827, #3d8f22);
+}
+
+.login-card {
+    width: min(420px, 92%);
+    background: white;
+    padding: 32px;
+    border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.login-logo {
+    width: min(260px, 90%);
+    height: auto;
+    display: block;
+    margin: 0 auto 22px auto;
+}
+
+.login-card h1 {
+    margin: 0;
+}
+
+.login-card p {
+    color: #6b7280;
+    margin-bottom: 22px;
+}
+
+.login-card form {
+    display: grid;
+    gap: 12px;
+}
+
+.login-card small {
+    display: block;
+    margin-top: 18px;
+    color: #6b7280;
+}
+
+@media (max-width: 760px) {
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .topo {
+        align-items: flex-start;
+    }
+}

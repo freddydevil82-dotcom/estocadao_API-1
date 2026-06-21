@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar - Estocadão</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-body">
+    <div class="login-card">
+        <img src="/static/images/logo.png" alt="Logo Estocadão" class="login-logo">
+        <h1>Entrar</h1>
+        <p>Acesse o painel do Estocadão.</p>
+
+        {% if erro %}
+            <div class="alerta erro">{{ erro }}</div>
+        {% endif %}
+
+        <form method="post" action="/login">
+            <label>Usuário</label>
+            <input type="text" name="usuario" placeholder="admin" required>
+
+            <label>Senha</label>
+            <input type="password" name="senha" placeholder="admin123" required>
+
+            <button type="submit">Entrar</button>
+        </form>
+
+        <small>Login padrão: admin / admin123</small>
+    </div>
+</body>
+</html>

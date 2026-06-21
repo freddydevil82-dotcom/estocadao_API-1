@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<section class="bloco">
+    <h2>Cadastro de produto</h2>
+    <form method="post" action="/produtos" class="form-grid">
+        <div>
+            <label>Código</label>
+            <input type="text" name="codigo" placeholder="001" required>
+        </div>
+        <div>
+            <label>Nome</label>
+            <input type="text" name="nome" placeholder="Nome do produto" required>
+        </div>
+        <div>
+            <label>Categoria</label>
+            <input type="text" name="categoria" placeholder="Ex: Eletrônicos">
+        </div>
+        <div>
+            <label>Preço de venda</label>
+            <input type="number" step="0.01" name="preco_venda" value="0">
+        </div>
+        <div>
+            <label>Estoque mínimo</label>
+            <input type="number" name="estoque_minimo" value="0">
+        </div>
+        <div class="form-botao">
+            <button type="submit">Cadastrar produto</button>
+        </div>
+    </form>
+</section>
+
+<section class="bloco">
+    <h2>Produtos cadastrados</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Código</th>
+                <th>Nome</th>
+                <th>Categoria</th>
+                <th>Preço</th>
+                <th>Estoque</th>
+                <th>Mínimo</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for produto in produtos %}
+            <tr>
+                <td>{{ produto.id }}</td>
+                <td>{{ produto.codigo }}</td>
+                <td>{{ produto.nome }}</td>
+                <td>{{ produto.categoria or '-' }}</td>
+                <td>R$ {{ '%.2f'|format(produto.preco_venda) }}</td>
+                <td>{{ produto.estoque_atual }}</td>
+                <td>{{ produto.estoque_minimo }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7">Nenhum produto cadastrado ainda.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

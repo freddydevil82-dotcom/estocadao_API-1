@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ titulo if titulo else 'Estocadão' }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="topo">
+        <div>
+            <h1>Estocadão</h1>
+        </div>
+        <nav>
+            <a href="/dashboard">Início</a>
+            <a href="/produtos">Produtos</a>
+            <a href="/movimentacao?tipo=entrada">Entrada</a>
+            <a href="/movimentacao?tipo=saida">Saída</a>
+            <a href="/relatorio">Relatório</a>
+            <a class="sair" href="/logout">Sair</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% if erro %}
+            <div class="alerta erro">{{ erro }}</div>
+        {% endif %}
+        {% if sucesso %}
+            <div class="alerta sucesso">{{ sucesso }}</div>
+        {% endif %}
+
+        {% block conteudo %}{% endblock %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<section class="bloco">
+    <h2>{{ 'Entrada' if tipo == 'entrada' else 'Saída' }} de estoque</h2>
+
+    <div class="abas">
+        <a class="{{ 'ativo' if tipo == 'entrada' else '' }}" href="/movimentacao?tipo=entrada">Entrada</a>
+        <a class="{{ 'ativo' if tipo == 'saida' else '' }}" href="/movimentacao?tipo=saida">Saída</a>
+    </div>
+
+    <form method="post" action="/movimentacao" class="form-grid">
+        <input type="hidden" name="tipo" value="{{ tipo }}">
+
+        <div>
+            <label>Produto</label>
+            <select name="produto_id" required>
+                <option value="">Selecione um produto</option>
+                {% for produto in produtos %}
+                    <option value="{{ produto.id }}">{{ produto.codigo }} - {{ produto.nome }} | Estoque: {{ produto.estoque_atual }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label>Quantidade</label>
+            <input type="number" name="quantidade" min="1" value="1" required>
+        </div>
+
+        <div class="campo-cheio">
+            <label>Observação</label>
+            <input type="text" name="observacao" placeholder="Ex: venda, compra, reposição, ajuste...">
+        </div>
+
+        <div class="form-botao">
+            <button type="submit">Registrar {{ 'entrada' if tipo == 'entrada' else 'saída' }}</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<section class="bloco">
+    <h2>Relatório de estoque</h2>
+    <p class="texto-suave">Produtos com status BAIXO ou SEM ESTOQUE precisam de atenção.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Produto</th>
+                <th>Categoria</th>
+                <th>Preço</th>
+                <th>Estoque atual</th>
+                <th>Estoque mínimo</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in relatorio %}
+            <tr>
+                <td>{{ item.codigo }}</td>
+                <td>{{ item.nome }}</td>
+                <td>{{ item.categoria or '-' }}</td>
+                <td>R$ {{ '%.2f'|format(item.preco_venda) }}</td>
+                <td>{{ item.estoque_atual }}</td>
+                <td>{{ item.estoque_minimo }}</td>
+                <td><span class="status {{ item.status|lower|replace(' ', '-') }}">{{ item.status }}</span></td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7">Nenhum produto cadastrado ainda.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}
